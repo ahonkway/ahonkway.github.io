@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HermesUX325EA - Internal Seller Operations Tool</title>
+<style>
+  :root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#0f766e;--soft:#f9fafb}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 24px}
+  header{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+  .logo{width:56px;height:56px;border-radius:12px;background:#000;color:#f97316;display:flex;align-items:center;
+        justify-content:center;font:700 26px/1 Segoe UI,Arial;border:1px solid #222}
+  h1{font-size:26px;margin:0}
+  .sub{color:var(--mut);font-size:14px;margin-top:2px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 14px}
+  ul{margin:0;padding-left:20px} li{margin:6px 0}
+  .muted{color:var(--mut);font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;background:var(--soft);color:var(--mut);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .sku{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  .sup{color:var(--brand);font-weight:600}
+  .date{color:var(--mut);font-size:13px}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:13px}
+  footer{margin-top:36px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+  .who{margin-top:6px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">H</div>
+    <div>
+      <h1>HermesUX325EA</h1>
+      <div class="sub">Internal operations tool &middot; single Shopee store &middot; Shopee Open API v2</div>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>What this app does</h2>
+    <p>HermesUX325EA is an <strong>in-house system</strong> for our own Shopee store. It reads <strong>our own</strong>
+    orders, products and stock through the Shopee Open API, then produces one daily operations report for our
+    warehouse and purchasing team.</p>
+    <ul>
+      <li><strong>Orders</strong> - pulls the order list, groups it per SKU and pack size</li>
+      <li><strong>Stock</strong> - compares sold quantity against stock on hand</li>
+      <li><strong>Purchasing</strong> - builds a per-supplier shopping list, cheapest supplier first</li>
+      <li><strong>Reporting</strong> - one page per day, delivered to the team</li>
+    </ul>
+    <p class="muted">Single seller, internal use only. No buyer data is stored or shared with any third party.</p>
+  </div>
+
+  <div class="card">
+    <h2>Client UI - sample daily report (order SL2612080001)</h2>
+    <p class="muted">Real output produced by the tool for one order batch. Supplier and price columns come from
+    our own supplier records; the cheapest option is highlighted.</p>
+    <table>
+      <thead>
+        <tr><th>SKU</th><th>Qty needed</th><th>Variant</th><th>Best supplier</th><th>Price date</th><th style="text-align:right">Price / dozen</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td class="sku">2-R223B-S-Black</td>
+        <td>2 pcs</td>
+        <td>S</td>
+        <td class="sup">Murah Jaya</td>
+        <td class="date">19-Nov-26</td>
+        <td class="num">549.000</td>
+      </tr>
+      <tr>
+        <td class="sku">2-R223B-XL-Black</td>
+        <td>2 pcs</td>
+        <td>XL</td>
+        <td class="sup">Murah Jaya</td>
+        <td class="date">19-Nov-26</td>
+        <td class="num">549.000</td>
+      </tr>
+      <tr>
+        <td class="sku">3-GTS01-W-M</td>
+        <td>3 pcs</td>
+        <td>M</td>
+        <td class="sup">Sembada</td>
+        <td class="date">29-Jun-26</td>
+        <td class="num">540.000</td>
+      </tr>
+      <tr>
+        <td class="sku">3-R123B-SL-36</td>
+        <td>3 pcs</td>
+        <td>36</td>
+        <td class="sup">Bintang Terang</td>
+        <td class="date">09-Oct-26</td>
+        <td class="num">330.000</td>
+      </tr>
+      <tr>
+        <td class="sku">Crc-521-251-L</td>
+        <td>1 Kotak (3 pcs)</td>
+        <td>L</td>
+        <td class="sup">Indana</td>
+        <td class="date">13-May-24</td>
+        <td class="num">210.000</td>
+      </tr>
+      <tr>
+        <td class="sku">Crc-801V-SL-L</td>
+        <td>3 pcs</td>
+        <td>L</td>
+        <td class="sup">Murah Jaya</td>
+        <td class="date">19-Nov-26</td>
+        <td class="num">330.000</td>
+      </tr>
+      <tr>
+        <td class="sku">GTman-704BW-MIX-M</td>
+        <td>6 pcs</td>
+        <td>M</td>
+        <td class="sup">Murah Jaya</td>
+        <td class="date">12-Oct-26</td>
+        <td class="num">288.000</td>
+      </tr>
+      <tr>
+        <td class="sku">gtman-GMY-M</td>
+        <td>1 Kotak (3 pcs)</td>
+        <td>M</td>
+        <td class="sup">Mutiarazone</td>
+        <td class="date">28-Sep-26</td>
+        <td class="num">169.000</td>
+      </tr>
+      <tr>
+        <td class="sku">GTman708-L</td>
+        <td>1 Kotak (3 pcs)</td>
+        <td>L</td>
+        <td class="sup">Mutiarazone</td>
+        <td class="date">28-Sep-26</td>
+        <td class="num">246.000</td>
+      </tr>
+      <tr>
+        <td class="sku">GTman708-XL</td>
+        <td>3 Kotak (9 pcs)</td>
+        <td>XL</td>
+        <td class="sup">Mutiarazone</td>
+        <td class="date">28-Sep-26</td>
+        <td class="num">246.000</td>
+      </tr>
+      <tr>
+        <td class="sku">Rdr-R762B-L</td>
+        <td>1 Kotak (3 pcs)</td>
+        <td>L</td>
+        <td class="sup">Murah Jaya</td>
+        <td class="date">19-Nov-26</td>
+        <td class="num">276.000</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Integration</h2>
+    <ul>
+      <li>Shopee Open API <code>v2</code> - <code>/shop/get_shop_info</code>, <code>/order/get_order_list</code>, <code>/product/get_item_list</code></li>
+      <li>OAuth authorization per shop, automatic token refresh</li>
+      <li>Read-only on catalogue; writes limited to stock adjustment for our own SKUs</li>
+    </ul>
+  </div>
+
+  <footer>
+    HermesUX325EA &middot; internal tool &middot; contact: ahonkway02@gmail.com
+  </footer>
+</div>
+</body>
+</html>
